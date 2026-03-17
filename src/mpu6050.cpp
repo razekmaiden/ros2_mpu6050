@@ -52,7 +52,7 @@ Mpu6050::Mpu6050(const std::string &device, int i2c_address)
 
     ret |= Mpu6050_GetDevideId(dev_id);
 
-    if(Mpu6050Hal::MPU6050_OK == ret && dev_id == WHO_AM_I_VAL)
+    if(Mpu6050Hal::MPU6050_OK == ret && (dev_id == WHO_AM_I_VAL || dev_id == WHO_AM_I_VAL_ALT))
     {
         std::cout << "MPU6050 initialization successful" << std::endl;
     }
@@ -394,6 +394,27 @@ Mpu6050Hal::Mpu6050_Error_t Mpu6050::Mpu6050_DlpfConfig(Mpu6050_DlpfCfg_t eDlpfC
             ret |= mpu6050_i2c->mpu6050_i2c_hal_write(reg, data);;
         }
     }
+
+    return ret;
+}
+
+/*================================================================================================*/
+/**
+* @brief        Set sample rate divider.
+* @details      Configures SMPLRT_DIV register (0x19).
+*               Sample Rate = Gyro_Output_Rate / (1 + divider)
+*
+* @param[in]    divider     SMPLRT_DIV value (0-255).
+*
+* @return       Mpu6050Hal::Mpu6050_Error_t     Return code.
+*
+*/
+Mpu6050Hal::Mpu6050_Error_t Mpu6050::Mpu6050_SampleRateDivider(std::uint8_t divider)
+{
+    Mpu6050Hal::Mpu6050_Error_t ret = Mpu6050Hal::MPU6050_OK;
+    const std::uint8_t reg = REG_SMPLRT_DIV;
+
+    ret |= mpu6050_i2c->mpu6050_i2c_hal_write(reg, divider);
 
     return ret;
 }

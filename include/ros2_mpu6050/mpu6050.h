@@ -198,6 +198,20 @@ public:
     Mpu6050Hal::Mpu6050_Error_t Mpu6050_DlpfConfig(Mpu6050_DlpfCfg_t eDlpfCfg);
 
     /**
+    * @brief        Set sample rate divider.
+    * @details      Configures SMPLRT_DIV register.
+    *               Sample Rate = Gyro_Output_Rate / (1 + divider)
+    *               Gyro_Output_Rate = 8kHz when DLPF disabled (DLPF_CFG=0),
+    *               Gyro_Output_Rate = 1kHz when DLPF enabled (DLPF_CFG=1..6).
+    *
+    * @param[in]    divider     Value for SMPLRT_DIV register (0-255).
+    *
+    * @return       Mpu6050Hal::Mpu6050_Error_t     Return code.
+    *
+    */
+    Mpu6050Hal::Mpu6050_Error_t Mpu6050_SampleRateDivider(std::uint8_t divider);
+
+    /**
     * @brief        Low power wake control.
     * @details      Specifies the frequency of wake-ups during Accelerometer Only Low PowerMode.
     *
@@ -266,6 +280,7 @@ private:
     /**
      * @brief MPU6050 command code registers
      */
+    static constexpr std::uint8_t REG_SMPLRT_DIV                   = 0x19;
     static constexpr std::uint8_t REG_CONFIG                      = 0x1A;
     static constexpr std::uint8_t REG_GYRO_CONFIG                 = 0x1B;
     static constexpr std::uint8_t REG_ACCEL_CONFIG                = 0x1C;
@@ -325,6 +340,7 @@ private:
      * @brief Other macros
      */
     static constexpr std::uint8_t WHO_AM_I_VAL                    = 0x68;
+    static constexpr std::uint8_t WHO_AM_I_VAL_ALT                = 0x70;  // Alternative value for some clones/variants
     static constexpr std::uint8_t TRUE                            = 0x01;
     static constexpr std::uint8_t FALSE                           = 0x00;
     static constexpr double ACCEL_GRAVITY                         = 9.81;
