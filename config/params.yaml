@@ -23,7 +23,7 @@ mpu6050_sensor:
     #   4      |       21          |         20          |        1
     #   5      |       10          |         10          |        1
     #   6      |       5           |         5           |        1   <- Heavy filter
-    dlpf_cfg: 0
+    dlpf_cfg: 2
 
     # Sample rate divider (SMPLRT_DIV register 0x19)
     # Sample Rate = Gyro_Output_Rate / (1 + sample_rate_div)
@@ -31,12 +31,12 @@ mpu6050_sensor:
     #   sample_rate_div=15  -> 8000/(1+15) = 500 Hz
     #   sample_rate_div=7   -> 8000/(1+7)  = 1000 Hz
     # With DLPF enabled (dlpf_cfg=1..6): Gyro_Output_Rate = 1000 Hz
-    #   sample_rate_div=1   -> 1000/(1+1)  = 500 Hz
-    sample_rate_div: 15
+    #   sample_rate_div=1   -> 1000/(1+1)  = 500 Hz  <- CURRENT
+    sample_rate_div: 1
 
     # Publishing rate for ROS topic /imu/mpu6050 (Hz)
     # Must be <= hardware sample rate configured above
-    publish_rate_hz: 500
+    publish_rate_hz: 200
 
     #FS_SEL  |  Full Scale Range
     #        |
